@@ -1,26 +1,27 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Option 1 Color Palette */
+  --color-pearl: #FBFBFB;
+  --color-onyx: #111111;
+  --color-nardo: #9E9FA5;
+  --color-obsidian: #8B0000;
+
+  /* Font Families */
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-pearl);
+    color: var(--color-onyx);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
 }
